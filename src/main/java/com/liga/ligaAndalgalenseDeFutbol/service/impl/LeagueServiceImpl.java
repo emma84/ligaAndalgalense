@@ -1,4 +1,4 @@
-package com.liga.ligaAndalgalenseDeFutbol.service;
+package com.liga.ligaAndalgalenseDeFutbol.service.impl;
 
 import com.liga.ligaAndalgalenseDeFutbol.dto.request.ResultRequest;
 import com.liga.ligaAndalgalenseDeFutbol.dto.response.StandingDto;
@@ -7,8 +7,10 @@ import com.liga.ligaAndalgalenseDeFutbol.entity.Team;
 import com.liga.ligaAndalgalenseDeFutbol.repository.GameRepository;
 import com.liga.ligaAndalgalenseDeFutbol.repository.LeagueTableRepository;
 import com.liga.ligaAndalgalenseDeFutbol.repository.TeamRepository;
+import com.liga.ligaAndalgalenseDeFutbol.service.LeagueService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +32,7 @@ public class LeagueServiceImpl implements LeagueService {
         log.info("Standings rebuilt for competition {} -> {} rows", compId, inserted);
     }
 
+    //@PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @Transactional
     public void saveResult(ResultRequest req) {
         Game g = gameRepo.findById(req.gameId()).orElseThrow();

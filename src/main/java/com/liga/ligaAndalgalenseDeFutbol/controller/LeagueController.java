@@ -6,6 +6,9 @@ import com.liga.ligaAndalgalenseDeFutbol.entity.Game;
 import com.liga.ligaAndalgalenseDeFutbol.entity.Team;
 import com.liga.ligaAndalgalenseDeFutbol.service.LeagueService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,6 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
+@Slf4j
 public class LeagueController {
 
     private final LeagueService service;
@@ -33,9 +37,13 @@ public class LeagueController {
         return service.getStandings(competitionId);
     }
 
+    //@PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/results")
-    public void postResult(@RequestBody ResultRequest req) {
+    public ResponseEntity<Void> postResult(@RequestBody ResultRequest req) {
+        log.info("Controller /api/results recibido: gameId={} lg={} vg={}",
+                req.gameId(), req.localGoals(), req.visitGoals());
         service.saveResult(req);
+        return ResponseEntity.noContent().build();
     }
 }
 
